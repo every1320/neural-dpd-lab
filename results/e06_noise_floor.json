@@ -1,0 +1,60 @@
+{
+  "measured_output": {
+    "adjacent_dbc": -27.40855468660188,
+    "inband_per_carrier_dbc": -0.4187906345035234,
+    "far_440_480MHz_dbc": -47.86801791011363
+  },
+  "train_twin_residual": {
+    "adjacent_dbc": -44.72270407838526,
+    "inband_per_carrier_dbc": -42.45093753742399,
+    "far_440_480MHz_dbc": -47.81337036448711
+  },
+  "eval_twin_residual": {
+    "adjacent_dbc": -45.37865639672255,
+    "inband_per_carrier_dbc": -42.86306342268684,
+    "far_440_480MHz_dbc": -47.8094155626001
+  },
+  "twin_disagreement": {
+    "adjacent_dbc": -51.55883169370757,
+    "inband_per_carrier_dbc": -48.314252176003635,
+    "far_440_480MHz_dbc": -71.40082305364706
+  },
+  "noise_floor_per_40MHz_dbc": -47.86801791011363,
+  "note": "Noise floor = measured output power 440-480 MHz from carrier (no learnable PA content left there), per 40 MHz, relative to the strongest 40 MHz carrier; assumed white across the band.",
+  "learnability": {
+    "train_twin": {
+      "adjacent_dbc": -45.03550121605728,
+      "inband_per_carrier_dbc": -42.832993823257965,
+      "far_440_480MHz_dbc": -47.72835645491679
+    },
+    "eval_twin": {
+      "adjacent_dbc": -45.410632137331106,
+      "inband_per_carrier_dbc": -43.276178729108054,
+      "far_440_480MHz_dbc": -47.691554623604866
+    },
+    "ensemble_of_2": {
+      "adjacent_dbc": -45.481185301587445,
+      "inband_per_carrier_dbc": -43.376544607697596,
+      "far_440_480MHz_dbc": -47.71497396854697
+    },
+    "ensemble_plus_gmp_residual_model": {
+      "adjacent_dbc": -46.04477414393141,
+      "inband_per_carrier_dbc": -44.126189169042945,
+      "far_440_480MHz_dbc": -47.83227682769648
+    },
+    "twin_search": {
+      "DGRU48_T240_oob_s0": {
+        "adjacent_dbc": -45.84723866613775,
+        "inband_per_carrier_dbc": -36.868382095525675,
+        "far_440_480MHz_dbc": -47.707342580630694
+      },
+      "DGRU48_T240_s0": {
+        "adjacent_dbc": -44.452783621440844,
+        "inband_per_carrier_dbc": -40.00338759724805,
+        "far_440_480MHz_dbc": -47.70425712943097
+      }
+    },
+    "measured_far_floor_val": -47.742779814366116,
+    "note": "Validation split. Levels in dBc per 40 MHz relative to the strongest carrier."
+  }
+}

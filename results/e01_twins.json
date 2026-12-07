@@ -1,0 +1,80 @@
+{
+  "APA_200MHz": {
+    "gain_db": 1.3083916614377589,
+    "linear_model_nmse_db": -19.68206472305502,
+    "gmp_forward_nmse_db": -30.889010010918007,
+    "train_twin": {
+      "arch": "DGRU-24",
+      "params": 2906,
+      "test_nmse_db": -37.74145069938648,
+      "train_s": 226.86415457725525
+    },
+    "eval_twin": {
+      "arch": "GRU-40",
+      "params": 5602,
+      "test_nmse_db": -37.97966506428092,
+      "train_s": 814.0482847690582
+    },
+    "twin_agreement_nmse_db": -45.590633392333984
+  },
+  "APA_200MHz_b": {
+    "gain_db": 1.230151767634514,
+    "linear_model_nmse_db": -18.774885717428607,
+    "gmp_forward_nmse_db": -29.679921414127833,
+    "train_twin": {
+      "arch": "DGRU-24",
+      "params": 2906,
+      "test_nmse_db": -38.285181714003315,
+      "train_s": 203.57673335075378
+    },
+    "eval_twin": {
+      "arch": "GRU-40",
+      "params": 5602,
+      "test_nmse_db": -38.16720025284282,
+      "train_s": 808.0370512008667
+    },
+    "twin_agreement_nmse_db": -45.743812561035156
+  },
+  "DPA_200MHz": {
+    "gain_db": 10.009225870666114,
+    "linear_model_nmse_db": -19.805325179059665,
+    "gmp_forward_nmse_db": -29.82043223687954,
+    "train_twin": {
+      "arch": "DGRU-24",
+      "params": 2906,
+      "test_nmse_db": -34.549919811037825,
+      "train_s": 77.98009538650513
+    },
+    "eval_twin": {
+      "arch": "GRU-40",
+      "params": 5602,
+      "test_nmse_db": -33.412873142581724,
+      "train_s": 85.7244439125061
+    },
+    "twin_agreement_nmse_db": -39.45541000366211
+  },
+  "PHY-GaN": {
+    "gain_db": -0.7069036998000244,
+    "linear_model_nmse_db": -15.841982760428728,
+    "gmp_forward_nmse_db": -49.39134621620867,
+    "train_twin": {
+      "arch": "DGRU-24",
+      "params": 2906,
+      "test_nmse_db": -48.70409317237257,
+      "train_s": 210.78623008728027
+    },
+    "train_twin_vs_true_pa_nmse_db": -54.57738029572499
+  },
+  "PHY-GaN-Trap": {
+    "gain_db": -2.2651341049454525,
+    "linear_model_nmse_db": -15.833488237961946,
+    "gmp_forward_nmse_db": -28.330407319989664,
+    "train_twin": {
+      "arch": "DGRU-24",
+      "params": 2906,
+      "test_nmse_db": -42.84176821364497,
+      "train_s": 222.47234439849854
+    },
+    "train_twin_vs_true_pa_nmse_db": -43.762479532217846
+  }
+}

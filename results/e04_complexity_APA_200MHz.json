@@ -1,0 +1,148 @@
+{
+  "points": [
+    {
+      "family": "GMP",
+      "model": "GMP(Ka3,La1,Kb0,Lb0,Mb0)",
+      "params": 6,
+      "flops_per_sample": 42,
+      "nmse_db": -22.297778160814595,
+      "aclr_dbc": -37.28327178955078,
+      "evm_fd_pct": 1.1909560786753202,
+      "evm_256qam_pct": 1.1634008407219174,
+      "aclr_probe_dbc": -37.00160598754883,
+      "dac_clip_pct": 0.02623175182481752
+    },
+    {
+      "family": "GMP",
+      "model": "GMP(Ka5,La2,Kb0,Lb0,Mb0)",
+      "params": 20,
+      "flops_per_sample": 140,
+      "nmse_db": -26.18320620450168,
+      "aclr_dbc": -45.6474494934082,
+      "evm_fd_pct": 0.8333255538472115,
+      "evm_256qam_pct": 1.036948548524428,
+      "aclr_probe_dbc": -45.02009582519531,
+      "dac_clip_pct": 0.029653284671532845
+    },
+    {
+      "family": "GMP",
+      "model": "GMP(Ka5,La3,Kb2,Lb1,Mb1)",
+      "params": 38,
+      "flops_per_sample": 266,
+      "nmse_db": -30.598196750459074,
+      "aclr_dbc": -47.913021087646484,
+      "evm_fd_pct": 0.612302386554431,
+      "evm_256qam_pct": 0.6691791319884122,
+      "aclr_probe_dbc": -46.85482406616211,
+      "dac_clip_pct": 0.03193430656934307
+    },
+    {
+      "family": "GMP",
+      "model": "GMP(Ka7,La4,Kb3,Lb2,Mb2)",
+      "params": 104,
+      "flops_per_sample": 728,
+      "nmse_db": -31.901153147468115,
+      "aclr_dbc": -48.172691345214844,
+      "evm_fd_pct": 0.5546442238402833,
+      "evm_256qam_pct": 0.6025665197594614,
+      "aclr_probe_dbc": -46.53102493286133,
+      "dac_clip_pct": 0.03193430656934307
+    },
+    {
+      "family": "GMP",
+      "model": "GMP(Ka9,La6,Kb3,Lb3,Mb3)",
+      "params": 216,
+      "flops_per_sample": 1512,
+      "nmse_db": -32.60400762675113,
+      "aclr_dbc": -49.32893753051758,
+      "evm_fd_pct": 0.5385802014528974,
+      "evm_256qam_pct": 0.5614916656187392,
+      "aclr_probe_dbc": -48.14916229248047,
+      "dac_clip_pct": 0.03193430656934307
+    },
+    {
+      "family": "GMP",
+      "model": "GMP(Ka11,La8,Kb4,Lb4,Mb4)",
+      "params": 432,
+      "flops_per_sample": 3024,
+      "nmse_db": -32.63505590898092,
+      "aclr_dbc": -49.83385467529297,
+      "evm_fd_pct": 0.5467102074755318,
+      "evm_256qam_pct": 0.5726725369034178,
+      "aclr_probe_dbc": -49.04859161376953,
+      "dac_clip_pct": 0.029653284671532845
+    },
+    {
+      "family": "GRU",
+      "model": "GRU-4",
+      "params": 130,
+      "flops_per_sample": 268,
+      "nmse_db": -28.037229108101776,
+      "aclr_dbc": -35.37016296386719,
+      "evm_fd_pct": 2.486371069724597,
+      "evm_256qam_pct": 2.3004142239390384,
+      "aclr_probe_dbc": -35.254295349121094,
+      "dac_clip_pct": 0.004562043795620438
+    },
+    {
+      "family": "GRU",
+      "model": "GRU-8",
+      "params": 354,
+      "flops_per_sample": 716,
+      "nmse_db": -31.796500947226384,
+      "aclr_dbc": -43.773353576660156,
+      "evm_fd_pct": 0.9404115293501887,
+      "evm_256qam_pct": 0.9593972382450432,
+      "aclr_probe_dbc": -43.10299301147461,
+      "dac_clip_pct": 0.010264598540145985
+    },
+    {
+      "family": "GRU",
+      "model": "GRU-16",
+      "params": 1090,
+      "flops_per_sample": 2188,
+      "nmse_db": -33.48226719728177,
+      "aclr_dbc": -47.903961181640625,
+      "evm_fd_pct": 0.9829637015177823,
+      "evm_256qam_pct": 0.975672448521308,
+      "aclr_probe_dbc": -46.516937255859375,
+      "dac_clip_pct": 0.02166970802919708
+    },
+    {
+      "family": "GRU",
+      "model": "GRU-32",
+      "params": 3714,
+      "flops_per_sample": 7436,
+      "nmse_db": -39.69343167225461,
+      "aclr_dbc": -48.20207214355469,
+      "evm_fd_pct": 0.6295292537035264,
+      "evm_256qam_pct": 0.6373965011065733,
+      "aclr_probe_dbc": -46.449893951416016,
+      "dac_clip_pct": 0.023950729927007298
+    },
+    {
+      "family": "DGRU",
+      "model": "DGRU-8",
+      "params": 458,
+      "flops_per_sample": 924,
+      "nmse_db": -32.34689015417836,
+      "aclr_dbc": -46.10839080810547,
+      "evm_fd_pct": 0.7297223515717701,
+      "evm_256qam_pct": 0.7283802532366395,
+      "aclr_probe_dbc": -45.11009216308594,
+      "dac_clip_pct": 0.015967153284671534
+    },
+    {
+      "family": "DGRU",
+      "model": "DGRU-16",
+      "params": 1426,
+      "flops_per_sample": 2860,
+      "nmse_db": -32.585542670088074,
+      "aclr_dbc": -48.93398666381836,
+      "evm_fd_pct": 0.6180773385096077,
+      "evm_256qam_pct": 0.6022607401856963,
+      "aclr_probe_dbc": -47.13364028930664,
+      "dac_clip_pct": 0.02052919708029197
+    }
+  ]
+}

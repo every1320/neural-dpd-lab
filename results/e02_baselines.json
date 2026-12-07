@@ -1,0 +1,312 @@
+{
+  "APA_200MHz": {
+    "eval_pa": "independent eval-twin (GRU-40)",
+    "methods": {
+      "No DPD": {
+        "score": {
+          "nmse_db": -19.680065169475167,
+          "aclr_dbc": -27.41919708251953,
+          "evm_fd_pct": 5.8799048395955715,
+          "evm_256qam_pct": 5.7556954115055365,
+          "aclr_probe_dbc": -27.23106575012207,
+          "dac_clip_pct": 0.0
+        },
+        "params": 0,
+        "flops_per_sample": 0
+      },
+      "GMP": {
+        "arch": "GMP(Ka7,La4,Kb3,Lb2,Mb2)",
+        "score": {
+          "nmse_db": -31.901153147468115,
+          "aclr_dbc": -48.172691345214844,
+          "evm_fd_pct": 0.5546442238402833,
+          "evm_256qam_pct": 0.6025665197594614,
+          "aclr_probe_dbc": -46.53102493286133,
+          "dac_clip_pct": 0.03193430656934307
+        },
+        "score_on_train_twin": {
+          "nmse_db": -31.972757330994806,
+          "aclr_dbc": -48.61393737792969,
+          "evm_fd_pct": 0.545859539442414
+        },
+        "params": 104,
+        "flops_per_sample": 728
+      },
+      "GRU-16": {
+        "score": {
+          "nmse_db": -33.48226719728177,
+          "aclr_dbc": -47.903961181640625,
+          "evm_fd_pct": 0.9829637015177823,
+          "evm_256qam_pct": 0.975672448521308,
+          "aclr_probe_dbc": -46.516937255859375,
+          "dac_clip_pct": 0.02166970802919708
+        },
+        "score_on_train_twin": {
+          "nmse_db": -33.62865543534135,
+          "aclr_dbc": -48.40392303466797,
+          "evm_fd_pct": 0.9594246278739683
+        },
+        "params": 1090,
+        "flops_per_sample": 2188,
+        "train_s": 295.8493506908417
+      },
+      "DGRU-16": {
+        "score": {
+          "nmse_db": -32.585542670088074,
+          "aclr_dbc": -48.93398666381836,
+          "evm_fd_pct": 0.6180773385096077,
+          "evm_256qam_pct": 0.6022607401856963,
+          "aclr_probe_dbc": -47.13364028930664,
+          "dac_clip_pct": 0.02052919708029197
+        },
+        "score_on_train_twin": {
+          "nmse_db": -32.68878963570758,
+          "aclr_dbc": -48.402488708496094,
+          "evm_fd_pct": 0.5945312470694654
+        },
+        "params": 1426,
+        "flops_per_sample": 2860,
+        "train_s": 296.5024995803833
+      }
+    }
+  },
+  "PHY-GaN": {
+    "eval_pa": "exact physics model",
+    "methods": {
+      "No DPD": {
+        "score": {
+          "nmse_db": -15.714781912137886,
+          "aclr_dbc": -27.785173438328524,
+          "evm_fd_pct": 5.642845969258528,
+          "evm_256qam_pct": 6.010845476783768,
+          "aclr_probe_dbc": -27.297910791132463,
+          "dac_clip_pct": 0.0
+        },
+        "params": 0,
+        "flops_per_sample": 0
+      },
+      "GMP": {
+        "arch": "GMP(Ka7,La4,Kb3,Lb2,Mb2)",
+        "score": {
+          "nmse_db": -52.30040148999842,
+          "aclr_dbc": -57.15139689314964,
+          "evm_fd_pct": 0.1448442663958586,
+          "evm_256qam_pct": 0.2723008697600622,
+          "aclr_probe_dbc": -52.39721106983759,
+          "dac_clip_pct": 0.04562043795620438
+        },
+        "score_on_train_twin": {
+          "nmse_db": -50.231171041434486,
+          "aclr_dbc": -55.22755432128906,
+          "evm_fd_pct": 0.2090118164982
+        },
+        "params": 104,
+        "flops_per_sample": 728
+      },
+      "GRU-16": {
+        "score": {
+          "nmse_db": -48.17679819932157,
+          "aclr_dbc": -52.45117189049584,
+          "evm_fd_pct": 0.24230735765872724,
+          "evm_256qam_pct": 0.3239480048498313,
+          "aclr_probe_dbc": -49.73204822713222,
+          "dac_clip_pct": 0.028512773722627734
+        },
+        "score_on_train_twin": {
+          "nmse_db": -47.35185273618421,
+          "aclr_dbc": -51.88445281982422,
+          "evm_fd_pct": 0.274303674001783
+        },
+        "params": 1090,
+        "flops_per_sample": 2188,
+        "train_s": 272.24994349479675
+      },
+      "DGRU-16": {
+        "score": {
+          "nmse_db": -47.955518241796035,
+          "aclr_dbc": -53.174529959635414,
+          "evm_fd_pct": 0.2633342094839144,
+          "evm_256qam_pct": 0.32469067889918396,
+          "aclr_probe_dbc": -50.44515525674461,
+          "dac_clip_pct": 0.028512773722627734
+        },
+        "score_on_train_twin": {
+          "nmse_db": -47.020815392862986,
+          "aclr_dbc": -52.895729064941406,
+          "evm_fd_pct": 0.2981881804572746
+        },
+        "params": 1426,
+        "flops_per_sample": 2860,
+        "train_s": 271.4089021682739
+      }
+    }
+  },
+  "APA_200MHz_b": {
+    "eval_pa": "independent eval-twin (GRU-40)",
+    "methods": {
+      "No DPD": {
+        "score": {
+          "nmse_db": -18.765576797388608,
+          "aclr_dbc": -26.97397232055664,
+          "evm_fd_pct": 6.3911262282188,
+          "evm_256qam_pct": 6.213426601938908,
+          "aclr_probe_dbc": -26.898000717163086,
+          "dac_clip_pct": 0.0
+        },
+        "params": 0,
+        "flops_per_sample": 0
+      },
+      "GMP": {
+        "arch": "GMP(Ka7,La4,Kb3,Lb2,Mb2)",
+        "score": {
+          "nmse_db": -29.955943766201102,
+          "aclr_dbc": -46.04168701171875,
+          "evm_fd_pct": 0.7271275844668613,
+          "evm_256qam_pct": 0.6748948938203538,
+          "aclr_probe_dbc": -44.83028793334961,
+          "dac_clip_pct": 0.030793795620437957
+        },
+        "score_on_train_twin": {
+          "nmse_db": -29.87990896136905,
+          "aclr_dbc": -46.59515380859375,
+          "evm_fd_pct": 0.6973262420987945
+        },
+        "params": 104,
+        "flops_per_sample": 728
+      },
+      "GRU-16": {
+        "score": {
+          "nmse_db": -41.34585571747649,
+          "aclr_dbc": -46.61078643798828,
+          "evm_fd_pct": 0.6129510989310148,
+          "evm_256qam_pct": 0.5702671371339973,
+          "aclr_probe_dbc": -45.43745422363281,
+          "dac_clip_pct": 0.013686131386861315
+        },
+        "score_on_train_twin": {
+          "nmse_db": -42.50471463314,
+          "aclr_dbc": -47.34153747558594,
+          "evm_fd_pct": 0.5166754997148192
+        },
+        "params": 1090,
+        "flops_per_sample": 2188,
+        "train_s": 273.83197569847107
+      }
+    }
+  },
+  "DPA_200MHz": {
+    "eval_pa": "independent eval-twin (GRU-40)",
+    "methods": {
+      "No DPD": {
+        "score": {
+          "nmse_db": -20.06360026878574,
+          "aclr_dbc": -28.851099014282227,
+          "evm_fd_pct": 4.141387611543001
+        },
+        "params": 0,
+        "flops_per_sample": 0
+      },
+      "GMP": {
+        "arch": "GMP(Ka7,La4,Kb3,Lb2,Mb2)",
+        "score": {
+          "nmse_db": -28.80049694896575,
+          "aclr_dbc": -31.236530303955078,
+          "evm_fd_pct": 2.0882860923261806
+        },
+        "score_on_train_twin": {
+          "nmse_db": -28.43180167360325,
+          "aclr_dbc": -31.0438232421875,
+          "evm_fd_pct": 2.2272728211132997
+        },
+        "params": 104,
+        "flops_per_sample": 728
+      },
+      "GRU-16": {
+        "score": {
+          "nmse_db": -28.93620158490451,
+          "aclr_dbc": -30.703811645507812,
+          "evm_fd_pct": 2.2351107179137766
+        },
+        "score_on_train_twin": {
+          "nmse_db": -28.493788694726323,
+          "aclr_dbc": -30.370285034179688,
+          "evm_fd_pct": 2.252612392429713
+        },
+        "params": 1090,
+        "flops_per_sample": 2188,
+        "train_s": 107.47005915641785
+      }
+    }
+  },
+  "PHY-GaN-Trap": {
+    "eval_pa": "exact physics model",
+    "methods": {
+      "No DPD": {
+        "score": {
+          "nmse_db": -15.68365574854516,
+          "aclr_dbc": -25.688095663671202,
+          "evm_fd_pct": 7.696237370737828,
+          "evm_256qam_pct": 8.031132978802866,
+          "aclr_probe_dbc": -25.323657786290795,
+          "dac_clip_pct": 0.0
+        },
+        "params": 0,
+        "flops_per_sample": 0
+      },
+      "GMP": {
+        "arch": "GMP(Ka7,La4,Kb3,Lb2,Mb2)",
+        "score": {
+          "nmse_db": -22.540711075325596,
+          "aclr_dbc": -30.657090868711396,
+          "evm_fd_pct": 6.950109152325909,
+          "evm_256qam_pct": 7.1474497100898144,
+          "aclr_probe_dbc": -29.962815317762708,
+          "dac_clip_pct": 0.7253649635036497
+        },
+        "score_on_train_twin": {
+          "nmse_db": -22.892998913263007,
+          "aclr_dbc": -31.05597496032715,
+          "evm_fd_pct": 6.583764980324556
+        },
+        "params": 104,
+        "flops_per_sample": 728
+      },
+      "GRU-16": {
+        "score": {
+          "nmse_db": -31.971769554324364,
+          "aclr_dbc": -36.81815161917109,
+          "evm_fd_pct": 1.9082219897266481,
+          "evm_256qam_pct": 2.212903058309689,
+          "aclr_probe_dbc": -35.10646944405545,
+          "dac_clip_pct": 0.281706204379562
+        },
+        "score_on_train_twin": {
+          "nmse_db": -33.10025147090036,
+          "aclr_dbc": -37.521484375,
+          "evm_fd_pct": 1.5454408362079108
+        },
+        "params": 1090,
+        "flops_per_sample": 2188,
+        "train_s": 275.5320658683777
+      },
+      "DGRU-16": {
+        "score": {
+          "nmse_db": -31.9576498781904,
+          "aclr_dbc": -36.674987994611165,
+          "evm_fd_pct": 1.9312733996951892,
+          "evm_256qam_pct": 2.238221540741264,
+          "aclr_probe_dbc": -35.08870314872454,
+          "dac_clip_pct": 0.29311131386861317
+        },
+        "score_on_train_twin": {
+          "nmse_db": -32.9402760240172,
+          "aclr_dbc": -37.580562591552734,
+          "evm_fd_pct": 1.604081242302198
+        },
+        "params": 1426,
+        "flops_per_sample": 2860,
+        "train_s": 282.19022488594055
+      }
+    }
+  }
+}

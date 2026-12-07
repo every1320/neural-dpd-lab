@@ -1,0 +1,38 @@
+{
+  "DGRU48_T240_oob_s0": {
+    "cfg": {
+      "hidden": 48,
+      "dense": true,
+      "frame": 240,
+      "warmup": 30,
+      "oob": 9.0
+    },
+    "seed": 0,
+    "params": 10418,
+    "train_s": 434.7862882614136,
+    "val_nmse_db": -34.73148992814269,
+    "val_levels": {
+      "adjacent_dbc": -45.84723866613775,
+      "inband_per_carrier_dbc": -36.868382095525675,
+      "far_440_480MHz_dbc": -47.707342580630694
+    }
+  },
+  "DGRU48_T240_s0": {
+    "cfg": {
+      "hidden": 48,
+      "dense": true,
+      "frame": 240,
+      "warmup": 30,
+      "oob": 0.0
+    },
+    "seed": 0,
+    "params": 10418,
+    "train_s": 434.78588819503784,
+    "val_nmse_db": -36.44291034957775,
+    "val_levels": {
+      "adjacent_dbc": -44.452783621440844,
+      "inband_per_carrier_dbc": -40.00338759724805,
+      "far_440_480MHz_dbc": -47.70425712943097
+    }
+  }
+}
