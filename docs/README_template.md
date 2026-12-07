@@ -4,6 +4,8 @@
 
 **Live demo:** <https://neural-dpd-lab.streamlit.app>. Pick a PA, a DPD and a drive level, and watch the spectrum, constellation, EVM and ACLR change. No install needed. A sleeping app takes about 30 s to wake up.
 
+**Full write-up:** [Neural DPD Lab report (PDF, 20 pages)](docs/Neural_DPD_Lab_Report.pdf).
+
 **Neural-network digital predistortion (DPD) for 200 MHz wideband power amplifiers, benchmarked against the industry-standard GMP on measured PA data and on physics-based PAs with known ground truth.**
 
 The goal is not to show that a neural network can do DPD. The goal is to find out **where AI actually beats classical DPD, by how much, and at what compute cost**. The answers come from experiments, not claims, and the results include cases where the classical method wins.
@@ -22,7 +24,7 @@ The goal is not to show that a neural network can do DPD. The goal is to find ou
 | **What does that mean for output power?** | The 256QAM limit is 3.5 % (-29.1 dB) EVM. On the GaN-trap PA, it is met up to **36.1 dBm without DPD, 38.4 dBm with GMP and 41.0 dBm with the neural DPD** (assumed dBm scale). That is **+4.9 dB over no DPD and +2.7 dB over GMP**. On the measured PA, every DPD meets the limit over the whole measured range, up to 41.1 dBm, while without DPD it is met only up to 38.0 dBm. |
 | **Is that a fair and stable result?** | Yes. Training GMP end-to-end with the same method as the neural DPD improves it by only 1.1 dB, to -31.8 dBc. Over 3 seeds GRU-16 gives RESULT_TRAP_SEEDS, so the gap stays at about 5 dB. |
 | **Can GMP close the gap with more coefficients?** | No. On the GaN-trap PA, GMP stays between -30 and -31.5 dBc from 20 to 432 parameters. A **GRU-8 with 716 FLOPs/sample** (the same cost as the default GMP's 728) reaches **-35.5 dBc**. On the measured APA, the opposite holds: GMP reaches the -45 dBc resolution floor at 140 FLOPs/sample (-45.6 dBc), while the smallest neural model to get there (DGRU-8) needs 924. |
-| **Can a trained DPD be re-used on another PA with few measurements?** | **Yes, for a similar PA.** On a second capture of the same PA under different operating conditions (APA_200MHz_b), fine-tuning with **1,000 samples (2 % of the data)** reaches **-43.3 dBc**. Neural-from-scratch gets -38.3 dBc and GMP -42.8 dBc with the same samples. With 5,000 samples, transfer reaches -44.8 dBc, which is at the resolution floor. For a very different PA (GaN-trap, digital PA) the source model gives no head start, and transfer only matches training from scratch. |
+| **Can a trained DPD be reused on another PA with few measurements?** | **Yes, for a similar PA.** On a second capture of the same PA under different operating conditions (APA_200MHz_b), fine-tuning with **1,000 samples (2 % of the data)** reaches **-43.3 dBc**. Neural-from-scratch gets -38.3 dBc and GMP -42.8 dBc with the same samples. With 5,000 samples, transfer reaches -44.8 dBc, which is at the resolution floor. For a very different PA (GaN-trap, digital PA) the source model gives no head start, and transfer only matches training from scratch. |
 
 All neural results are scored on a **different** PA model from the one they were trained through: an independent eval-twin for measured data, and the exact model for physics PAs. See [How it is evaluated](#how-it-is-evaluated).
 
@@ -186,11 +188,12 @@ The dashboard is deployed at <https://neural-dpd-lab.streamlit.app>. To publish 
 
 ```
 ndpd/            library: data loading, metrics, OFDM probe, models (GRU/DGRU/GMP), physics PAs, training
-experiments/     E01-E05 scripts, figure and dashboard-cache builders
+experiments/     E01-E06 scripts, figure and dashboard-cache builders
 results/         JSON results of every experiment
 figures/         README figures
 models/          trained twins and DPDs (a few hundred kB)
 dashboard/       Streamlit app + precomputed cache
+docs/            PDF report and the scripts that build it
 data/            measured PA datasets from OpenDPD (Apache-2.0)
 ```
 

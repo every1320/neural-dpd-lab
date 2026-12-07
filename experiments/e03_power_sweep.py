@@ -1,6 +1,6 @@
 """E03: Drive-level sweep (Pout vs EVM / ACLR), with and without DPD.
 
-DPDs were trained once at nominal drive (E02) and are re-used unchanged at
+DPDs were trained once at nominal drive (E02) and are reused unchanged at
 every drive level, as a fixed DPD would be in the field.
 
 * APA_200MHz (measured): drive -12 .. 0 dB only. The twin was trained on data
