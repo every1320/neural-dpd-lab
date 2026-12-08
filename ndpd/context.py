@@ -1,11 +1,10 @@
 """Shared experiment context: which PA a DPD is trained through, and which PA grades it."""
 import os
 
-import numpy as np
 import torch
 
 from .data import ROOT, load_dataset
-from .models import GRUNet, c2t, dac_limit, run_seq
+from .models import GRUNet, dac_limit, run_seq
 
 MOD = os.path.join(ROOT, "models")
 RES = os.path.join(ROOT, "results")

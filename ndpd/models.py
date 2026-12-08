@@ -96,7 +96,6 @@ class GMP:
 
     def basis(self, x):
         cols = []
-        a = np.abs(x)
         for l in range(self.La):
             xl = self._delay(x, l)
             al = np.abs(xl)

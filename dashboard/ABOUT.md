@@ -40,6 +40,6 @@ applies the inverse distortion in baseband so that the PA output becomes linear.
 * DAC full scale is set to the largest measured input amplitude. At nominal drive a few peaks need more input than
   that, so the DPD cannot fully correct them - which is also what happens on real hardware.
 * On polynomial-like PAs (APA_200MHz, PHY-GaN) a well-tuned GMP ties or beats the neural DPD. The neural
-  advantage appears with long-term memory (PHY-GaN-Trap) and when re-using a model on a similar PA.
+  advantage appears with long-term memory (PHY-GaN-Trap) and when reusing a model on a similar PA.
 * EVM is relative to the clean transmitted waveform (the probe itself has ~1 % EVM against ideal QAM from PAPR
   reduction). The 3.5 % / -45 dBc lines are 3GPP base-station limits used as a reference, not a compliance test.
