@@ -177,6 +177,8 @@ Cross-checks against hardware:
 ## Run it
 
 ```bash
+git clone https://github.com/every1320/neural-dpd-lab.git
+cd neural-dpd-lab
 pip install -r requirements.txt
 bash run_all.sh                       # all experiments, CPU only (a few hours on 2 cores)
 streamlit run dashboard/app.py        # dashboard (uses precomputed cache, no torch needed)

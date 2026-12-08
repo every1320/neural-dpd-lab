@@ -78,7 +78,6 @@ def learnability():
     3. Larger / longer-context / out-of-band-weighted twins (E01b search).
     What does not improve on held-out data is treated as unlearnable measurement noise.
     """
-    from ndpd.metrics import nmse_db
     from ndpd.models import GMP
     ctx = Ctx("APA_200MHz")
     d, fs = ctx.d, ctx.fs

@@ -15,7 +15,7 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from ndpd.data import load_dataset
 from ndpd.metrics import nmse_db
-from ndpd.models import GMP, GRUNet, n_params, run_seq
+from ndpd.models import GMP, n_params, run_seq
 from ndpd.train import train_twin
 
 from ndpd.context import MOD, RES as OUT, build_twin as build

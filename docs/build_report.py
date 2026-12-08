@@ -170,7 +170,7 @@ def build():
     s += section("1. Executive summary")
     s.append(P("<b>Bottom line.</b> A neural DPD is not automatically better than a classical one. It wins clearly in two "
                "situations: when the PA has <b>long-term memory</b> that a polynomial cannot represent, and when a trained model is "
-               "<b>re-used on a similar PA</b> with few new measurements. On the measured GaN Doherty PA, neural and GMP DPD both "
+               "<b>reused on a similar PA</b> with few new measurements. On the measured GaN Doherty PA, neural and GMP DPD both "
                "reach the resolution limit of this software-only evaluation. There, the measured-data advantage of AI shows "
                "up in <b>PA modelling accuracy</b>.", BOX))
     s.append(P("Key results", H2))
@@ -199,7 +199,7 @@ def build():
         ["Same compute budget",
          "GaN-trap PA: GRU-8 (716 FLOPs/sample) reaches -35.5 dBc, the default GMP (728 FLOPs/sample) -30.7 dBc. "
          "GMP does not improve even with 432 parameters."],
-        ["Re-use on a similar PA",
+        ["Reuse on a similar PA",
          "With 1,000 new samples (2 % of the data): transfer -43.3 dBc, scratch -38.3 dBc, GMP -42.8 dBc."],
     ], [50 * mm, W - 50 * mm]))
     s.append(Spacer(1, 10))
@@ -449,8 +449,9 @@ def build():
     s.append(P("No installation needed: open <b>https://neural-dpd-lab.streamlit.app</b> in any browser, including a phone. "
                "If the app has been idle, it takes about 30 s to wake up."))
     s.append(P("6.2 Run the dashboard locally", H2))
-    s.append(P("Unzip the project (for example to C:\\rfml\\neural-dpd-lab), then run:"))
-    s.append(P("pip install -r requirements.txt<br/>streamlit run dashboard/app.py", CODE))
+    s.append(P("Get the code from GitHub, then run:"))
+    s.append(P("git clone https://github.com/every1320/neural-dpd-lab.git<br/>cd neural-dpd-lab<br/>"
+               "pip install -r dashboard/requirements.txt<br/>streamlit run dashboard/app.py", CODE))
     s.append(P("The browser opens at http://localhost:8501. All scenarios are precomputed, so no training is needed and the "
                "dashboard uses only numpy, pandas, plotly and streamlit."))
     s.append(P("6.3 Dashboard tabs", H2))
