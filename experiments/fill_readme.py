@@ -53,6 +53,19 @@ def e04():
     return "\n".join(out)
 
 
+def e04long():
+    r, sw = R("e04b_long_memory_gmp.json"), R("e03_power_sweep.json")["PHY-GaN-Trap"]["methods"]
+    ref = {p["model"]: p for p in R("e04_complexity_PHY-GaN-Trap.json")["points"]}
+    out = ["| Model (PHY-GaN-Trap) | Params | FLOPs/sample | ACLR (dBc) | EVM (dB) | Max Pout at EVM <= -29.1 dB |", "|---|---|---|---|---|---|"]
+    row = lambda n, p, pout: (f"| {n} | {p['params']} | {p['flops_per_sample']} | {f1(p['aclr_dbc'])} | "  # noqa: E731
+                              f"{f1(20 * math.log10(p['evm_256qam_pct'] / 100))} | {'-' if pout is None else f'{pout + 41.2:.1f} dBm'} |")
+    out.append(row("GMP, default (E02)", ref["GMP(Ka7,La4,Kb3,Lb2,Mb2)"], sw["GMP"]["max_pout_evm_spec_db"]))
+    out += [row(p["model"], p, p["sweep"]["max_pout_evm_spec_db"]) for p in sorted(r["PHY-GaN-Trap"], key=lambda p: p["flops_per_sample"])]
+    out.append(row("**GRU-8**", ref["GRU-8"], None))
+    out.append(row("**GRU-16**", ref["GRU-16"], sw["GRU-16"]["max_pout_evm_spec_db"]))
+    return "\n".join(out)
+
+
 def e05():
     r = R("e05_adaptation.json")
     out = ["ACLR in dBc (lower is better). The last N is the full training set.", "",
@@ -91,7 +104,7 @@ def trap_seeds():
 
 if __name__ == "__main__":
     s = open(os.path.join(ROOT, "docs", "README_template.md")).read()
-    for tag, fn in (("RESULTS_E02B", e02b), ("RESULT_TRAP_SEEDS", trap_seeds), ("RESULTS_E02", e02), ("RESULTS_E03", e03), ("RESULTS_E04", e04), ("RESULTS_E05", e05)):
+    for tag, fn in (("RESULTS_E02B", e02b), ("RESULT_TRAP_SEEDS", trap_seeds), ("RESULTS_E02", e02), ("RESULTS_E03", e03), ("RESULTS_E04", e04), ("RESULTS_4LONG", e04long), ("RESULTS_E05", e05)):
         try:
             s = s.replace(tag, fn())
         except Exception as e:

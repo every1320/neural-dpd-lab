@@ -136,6 +136,8 @@ def build():
     sc = lambda ds, k: e02[ds]["methods"][k]["score"]
     xmax = lambda ds, k: e03[ds]["methods"][k]["max_pout_evm_spec_db"] + NOM
     apa_no, apa_gmp, apa_dg = sc("APA_200MHz", "No DPD"), sc("APA_200MHz", "GMP"), sc("APA_200MHz", "DGRU-16")
+    e04l = R("e04b_long_memory_gmp.json")
+    lg = min(e04l["PHY-GaN-Trap"], key=lambda p: p["aclr_dbc"])
     tr_no, tr_gmp, tr_gru = sc("PHY-GaN-Trap", "No DPD"), sc("PHY-GaN-Trap", "GMP"), sc("PHY-GaN-Trap", "GRU-16")
     s = []
 
@@ -169,7 +171,7 @@ def build():
     # ============ 1 summary
     s += section("1. Executive summary")
     s.append(P("<b>Bottom line.</b> A neural DPD is not automatically better than a classical one. It wins clearly in two "
-               "situations: when the PA has <b>long-term memory</b> that a polynomial cannot represent, and when a trained model is "
+               "situations: when the PA has <b>long-term memory</b> that a polynomial represents poorly, and when a trained model is "
                "<b>reused on a similar PA</b> with few new measurements. On the measured GaN Doherty PA, neural and GMP DPD both "
                "reach the resolution limit of this software-only evaluation. There, the measured-data advantage of AI shows "
                "up in <b>PA modelling accuracy</b>.", BOX))
@@ -186,19 +188,21 @@ def build():
         ["PA with GaN charge-trapping memory",
          f"<b>AI wins.</b> EVM {edb(tr_no['evm_256qam_pct']):.1f} dB (no DPD), {edb(tr_gmp['evm_256qam_pct']):.1f} dB (GMP), "
          f"<b>{edb(tr_gru['evm_256qam_pct']):.1f} dB</b> (GRU-16). ACLR {tr_no['aclr_dbc']:.1f}, {tr_gmp['aclr_dbc']:.1f} and "
-         f"<b>{tr_gru['aclr_dbc']:.1f} dBc</b>."],
+         f"<b>{tr_gru['aclr_dbc']:.1f} dBc</b>. A GMP with envelope terms as long as the trap release narrows this to "
+         f"{lg['aclr_dbc']:.1f} dBc and {edb(lg['evm_256qam_pct']):.1f} dB EVM (section 4.6)."],
         ["Output power at the 256QAM EVM limit (-29.1 dB)",
          f"GaN-trap PA: {xmax('PHY-GaN-Trap', 'No DPD'):.1f} dBm (no DPD), {xmax('PHY-GaN-Trap', 'GMP'):.1f} dBm (GMP), "
          f"<b>{xmax('PHY-GaN-Trap', 'GRU-16'):.1f} dBm</b> (neural). That is <b>+"
          f"{xmax('PHY-GaN-Trap', 'GRU-16') - xmax('PHY-GaN-Trap', 'No DPD'):.1f} dB</b> over no DPD and <b>+"
-         f"{xmax('PHY-GaN-Trap', 'GRU-16') - xmax('PHY-GaN-Trap', 'GMP'):.1f} dB</b> over GMP."],
+         f"{xmax('PHY-GaN-Trap', 'GRU-16') - xmax('PHY-GaN-Trap', 'GMP'):.1f} dB</b> over the default GMP; "
+         f"the best long-memory GMP reaches {max(p['sweep']['max_pout_evm_spec_db'] for p in e04l['PHY-GaN-Trap']) + NOM:.1f} dBm."],
         ["Is it fair and stable?",
          f"Yes. GMP trained end-to-end with the same method as the neural DPD reaches {e02b['PHY-GaN-Trap']['GMP-E2E']['aclr_dbc']:.1f} dBc "
          f"(GMP-ILA {e02b['PHY-GaN-Trap']['GMP-ILA']['aclr_dbc']:.1f} dBc). GRU-16 over 3 seeds: "
          f"{e02b['PHY-GaN-Trap']['GRU-16_aclr_dbc_mean']:.1f} +/- {e02b['PHY-GaN-Trap']['GRU-16_aclr_dbc_std']:.1f} dBc."],
         ["Same compute budget",
          "GaN-trap PA: GRU-8 (716 FLOPs/sample) reaches -35.5 dBc, the default GMP (728 FLOPs/sample) -30.7 dBc. "
-         "GMP does not improve even with 432 parameters."],
+         "More order does not help GMP (432 parameters: -30.1 dBc); long lags do (-32.7 dBc at 700 FLOPs/sample), but not enough."],
         ["Reuse on a similar PA",
          "With 1,000 new samples (2 % of the data): transfer -43.3 dBc, scratch -38.3 dBc, GMP -42.8 dBc."],
     ], [50 * mm, W - 50 * mm]))
@@ -217,9 +221,9 @@ def build():
         ["More accurate PA model (digital twin)", "Measured PA: -37.7 vs -30.9 dB NMSE. GaN-trap PA: -42.8 vs -28.3 dB.",
          "Fixed polynomial basis; deeper memory makes the coefficient count explode"],
         ["Handles long-term memory (GaN trapping, thermal)", "EVM -33.1 dB vs -22.9 dB; +2.7 dB usable output power over GMP",
-         "A recurrent state carries the history; GMP stays at about -31 dBc from 20 to 432 params"],
+         "A recurrent state carries the history; GMP needs explicit long-lag terms and still stops at -33.8 dBc"],
         ["Better accuracy per FLOP when memory matters", "GRU-8: -35.5 dBc at 716 FLOPs/sample vs GMP -30.7 dBc at 728",
-         "More coefficients do not add the missing state"],
+         "Long-lag GMP reaches -32.7 dBc at 700 FLOPs/sample"],
         ["Knowledge transfer between similar PAs", "1,000 samples: transfer -43.3 dBc vs scratch -38.3 dBc",
          "GMP has no prior and is always re-fitted from zero"],
         ["Digital twin as a virtual test bench", "Drive sweeps, DAC limits and what-if runs without hardware", "-"],
@@ -331,8 +335,8 @@ def build():
     s.append(table(rows, [34 * mm, 30 * mm, 32 * mm, 38 * mm, W - 134 * mm]))
     s.append(P("Mean +/- standard deviation over seeds 0-2.", NOTE))
     s.append(P("<b>Reading.</b> On the GaN-trap PA, end-to-end training improves GMP by only about 1 dB, and the seed spread "
-               "of the neural DPD is about 0.2 dB. The roughly 5 dB gap therefore comes from the model class: a polynomial "
-               "cannot represent the trapping memory. On the measured PA, all variants land at the resolution floor. There, GRU-16's "
+               "of the neural DPD is about 0.2 dB. The roughly 5 dB gap therefore comes from the model structure, not the "
+               "learning method. About half of it is missing long memory in the GMP (section 4.6). On the measured PA, all variants land at the resolution floor. There, GRU-16's "
                "EVM varies by about 4 dB between seeds (seed 0, used in 4.2, is the weakest), which confirms that single-seed "
                "differences at the floor are noise."))
 
@@ -368,7 +372,8 @@ def build():
             out.append([nm, str(p["params"]), str(p["flops_per_sample"]), f"{p['aclr_dbc']:.1f}",
                         f"{edb(p['evm_256qam_pct']):.1f}"])
         return out
-    s.append(figure("complexity_PHY-GaN-Trap.png", "Figure 9. GaN-trap PA: GMP saturates at about -31 dBc regardless of size; "
+    s.append(figure("complexity_PHY-GaN-Trap.png", "Figure 9. GaN-trap PA: GMP saturates at about -31 dBc when only order and short lags "
+                                                   "grow; long lags (dotted) help; "
                                                    "a GRU-8 at the same cost reaches -35.5 dBc.", W * 0.8))
     s.append(table(cplx_rows(e04t, "PHY-GaN-Trap"), [58 * mm, 24 * mm, 30 * mm, 28 * mm, W - 140 * mm]))
     s.append(PageBreak())
@@ -376,7 +381,25 @@ def build():
                                                  "(shaded = below twin resolution).", W * 0.8))
     s.append(table(cplx_rows(e04a, "APA_200MHz"), [58 * mm, 24 * mm, 30 * mm, 28 * mm, W - 140 * mm]))
 
-    s += subsection("4.6 E05 - PA adaptation and data efficiency", new_page=True)
+    s += subsection("4.6 E04b - GMP with long-memory terms", new_page=True)
+    s.append(P("The GMP sizes above look back at most about 8 samples, but the trapping state releases over about 33 samples. That "
+               "handicaps the classical side. Here a small GMP gets extra terms x(n)|x(n-m)|<super>k</super> with long lags m. It stays "
+               "linear in its coefficients and is fitted by the same indirect learning."))
+    ref = {p["model"]: p for p in e04t["points"]}
+    rows = [["Model (GaN-trap PA)", "Params", "FLOPs/sample", "ACLR (dBc)", "EVM (dB)", "Max Pout at EVM limit"]]
+    items = [("GMP, default", ref["GMP(Ka7,La4,Kb3,Lb2,Mb2)"], xmax("PHY-GaN-Trap", "GMP"))]
+    items += [(p["model"], p, p["sweep"]["max_pout_evm_spec_db"] + NOM) for p in sorted(e04l["PHY-GaN-Trap"], key=lambda p: p["flops_per_sample"])]
+    items += [("GRU-8", ref["GRU-8"], None), ("GRU-16", ref["GRU-16"], xmax("PHY-GaN-Trap", "GRU-16"))]
+    for n, p, x in items:
+        rows.append([n, str(p["params"]), str(p["flops_per_sample"]), f"{p['aclr_dbc']:.1f}", f"{edb(p['evm_256qam_pct']):.1f}",
+                     "-" if x is None else f"{x:.1f} dBm *"])
+    s.append(table(rows, [50 * mm, 17 * mm, 29 * mm, 24 * mm, 20 * mm, W - 140 * mm]))
+    s.append(P("* Assumed dBm scale.", NOTE))
+    s.append(P("<b>Reading.</b> GMP was missing long memory, not order. The ACLR gap to GRU-16 shrinks from 6 dB to 3 dB and the "
+               "output-power gap from 2.7 dB to 0.9 dB. The neural DPD still wins at lower cost: no GMP here reaches the ACLR of "
+               "GRU-8. On the measured PA long lags do not help, so there is no sign of this kind of memory in that capture."))
+
+    s += subsection("4.7 E05 - PA adaptation and data efficiency", new_page=True)
     s.append(P("A DPD trained on APA_200MHz is moved to a new PA. <i>Zero-shot</i>: used as-is. <i>Scratch</i>: twin and DPD "
                "learned from N new samples only. <i>Transfer</i>: the source twin and DPD fine-tuned on the same N samples with "
                "the same training budget. <i>GMP</i>: least squares on the same N samples."))
@@ -432,7 +455,7 @@ def build():
         "by any twin trained on this capture. The -48 dBc results therefore mean \"at least as good as the floor\". "
         "Cleaner data or hardware-in-the-loop testing is needed to go further.",
         "The physics PAs have exact ground truth and therefore no floor. The GaN-trap model is a representative stand-in for "
-        "long-term memory that I built; it is not a measured device.",
+        "long-term memory that I built; it is not a measured device. Its 33-sample release is about 34 ns at 983 MS/s. Real GaN traps release over microseconds to milliseconds, far beyond the training window of any model here.",
         "The twins were learned at one drive level, so the measured-PA sweep stops at nominal drive.",
         "The key comparisons (section 4.3) were repeated over 3 seeds. The other experiments use one seed, so differences "
         "below about 1 dB there should not be over-read.",

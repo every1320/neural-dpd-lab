@@ -130,6 +130,11 @@ def fig_complexity(ds="APA_200MHz"):
         for p in pts:
             ax.annotate(p["model"] if fam != "GMP" else "K{}L{}".format(*[p["model"].split(k)[1].split(",")[0] for k in ("Ka", "La")]),
                         (p["flops_per_sample"], p["aclr_dbc"]), fontsize=7, xytext=(3, 3), textcoords="offset points", color="#444")
+    long = load("e04b_long_memory_gmp.json")
+    if long:
+        pts = sorted(long[ds], key=lambda p: p["flops_per_sample"])
+        ax.plot([p["flops_per_sample"] for p in pts], [p["aclr_dbc"] for p in pts], color=COL["GMP"], marker="D", ms=5, ls=":", mfc="white",
+                label="GMP with long lags (E04b)")
     ax.set(xscale="log", xlabel="Compute per output sample (FLOPs, log scale)", ylabel="ACLR (dBc, lower is better)",
            title=f"Complexity vs linearisation, {ds}", xlim=(30, 1e4), ylim=(-52, -26))
     if not ds.startswith("PHY-"):

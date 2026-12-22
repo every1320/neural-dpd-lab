@@ -1,9 +1,9 @@
 # training / experiments (CPU is enough)
-torch>=2.2
-numpy>=1.26
-scipy>=1.11
-pandas>=2.0
-matplotlib>=3.8
+torch>=2.2,<3
+numpy>=1.26,<3
+scipy>=1.11,<2
+pandas>=2.0,<4
+matplotlib>=3.8,<4
 # dashboard
-plotly>=5.20
-streamlit>=1.40
+plotly>=5.20,<8
+streamlit>=1.40,<2

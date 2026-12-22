@@ -211,15 +211,17 @@ with tab_adapt:
 # ---------------------------------------------------------------- complexity
 with tab_cplx:
     opts = [d for d in ("APA_200MHz", "PHY-GaN-Trap") if load_res(f"e04_complexity_{d}.json")]
-    r = load_res(f"e04_complexity_{st.selectbox('PA ', opts)}.json") if opts else None
+    r_ds = st.selectbox("PA ", opts) if opts else None
+    r = load_res(f"e04_complexity_{r_ds}.json") if opts else None
     if r:
-        df = pd.DataFrame(r["points"])
+        long = load_res("e04b_long_memory_gmp.json") or {}
+        df = pd.DataFrame(r["points"] + long.get(r_ds, []))
         met = st.radio("Metric ", ["aclr_dbc", "evm_256qam_pct"], horizontal=True,
                        format_func=lambda m: {"aclr_dbc": "ACLR (dBc)", "evm_256qam_pct": "EVM (dB)"}[m])
         df["evm_db"] = evm_db(df["evm_256qam_pct"])
         col_y = "evm_db" if met == "evm_256qam_pct" else met
         fig = go.Figure()
-        for fam, c, sym in (("GMP", COL["GMP"], "square"), ("GRU", COL["GRU-16"], "circle"), ("DGRU", COL["DGRU-16"], "triangle-up")):
+        for fam, c, sym in (("GMP", COL["GMP"], "square"), ("GMP-long", "#8a8a8a", "diamond"), ("GRU", COL["GRU-16"], "circle"), ("DGRU", COL["DGRU-16"], "triangle-up")):
             s = df[df.family == fam].sort_values("flops_per_sample")
             fig.add_trace(go.Scatter(x=s.flops_per_sample, y=s[col_y], name=fam, mode="lines+markers",
                                      text=s.model, hovertemplate="%{text}<br>%{x} FLOPs/sample<br>%{y:.2f}<extra></extra>",

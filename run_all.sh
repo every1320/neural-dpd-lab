@@ -11,6 +11,7 @@ python3 experiments/e05_pa_adaptation.py | tee logs/e05.log
 python3 experiments/e05b_transfer_equal_budget.py | tee logs/e05b.log
 python3 experiments/e04_complexity.py PHY-GaN-Trap | tee logs/e04_trap.log
 python3 experiments/e04_complexity.py APA_200MHz | tee logs/e04_apa.log
+python3 experiments/e04b_long_memory_gmp.py | tee logs/e04b.log
 python3 experiments/build_dashboard_cache.py
 python3 experiments/make_figures.py
 python3 experiments/fill_readme.py
